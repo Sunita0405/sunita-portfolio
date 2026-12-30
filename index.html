@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en" data-time="day">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sunita Craft — Sunita Yadav Minecraft Portfolio</title>
+  <meta
+    name="description"
+    content="Interactive Minecraft-themed portfolio of Sunita Yadav — Full-Stack MERN & AI/RAG Engineer. Enter the world to explore Projects, Redstone Architectures, Skills Inventory, Experience Quests, and Open-Source PRs."
+  />
+  <meta property="og:title" content="Sunita Craft — Minecraft Portfolio" />
+  <meta
+    property="og:description"
+    content="Explore Sunita Yadav's Full-Stack & AI Engineering portfolio styled like a real Minecraft launcher and in-game world."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://sunita0405.github.io/" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237c5438'/%3E%3Crect width='16' height='5' fill='%235e9d34'/%3E%3Crect x='2' y='5' width='3' height='2' fill='%235e9d34'/%3E%3Crect x='8' y='5' width='4' height='2' fill='%235e9d34'/%3E%3Crect x='13' y='5' width='2' height='1' fill='%235e9d34'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Press+Start+2P&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dirt-texture">
+  <!-- ======================================================================
+       1. MINECRAFT LAUNCHER / LOGIN START SCREEN
+       ====================================================================== -->
+  <section id="login-screen" class="login-screen voxel-sky" aria-label="Minecraft portfolio login screen">
+    <div class="stars-layer" aria-hidden="true"></div>
+    <div class="sky-celestial" aria-hidden="true"></div>
+    <div class="cloud cloud--1" aria-hidden="true"></div>
+    <div class="cloud cloud--2" aria-hidden="true"></div>
+    <div class="cloud cloud--3" aria-hidden="true"></div>
+    <div class="cloud cloud--4" aria-hidden="true"></div>
+
+    <div class="login-topbar">
+      <div class="login-version">
+        <span style="display:inline-block;width:10px;height:10px;background:#80ff20;border:1px solid #000;"></span>
+        <span>SUNITA EDITION v2026.1</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="hud-icon-btn js-time-toggle" aria-label="Toggle day or night sky">
+          <span class="js-time-label">☀ DAY</span>
+        </button>
+        <button type="button" class="hud-icon-btn js-sound-toggle" aria-label="Toggle sound effects">
+          <span class="js-sound-label">♪ SFX: ON</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="login-center">
+      <div class="mc-logo-wrap">
+        <h1 class="mc-logo">SUNITA CRAFT</h1>
+        <p class="mc-logo-sub">PORTFOLIO WORLD</p>
+        <button id="splash-btn" type="button" class="splash-text" title="Click for next splash tip">
+          Java first, Python next!
+        </button>
+      </div>
+
+      <form id="login-form" class="login-card" autocomplete="off">
+        <div class="login-player-row">
+          <!-- Custom Pixel-Art Developer Avatar SVG -->
+          <svg class="player-head" viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="Sunita0405 pixel avatar">
+            <rect width="8" height="8" fill="#3a2419"/>
+            <rect x="0" y="0" width="8" height="2" fill="#23150e"/>
+            <rect x="1" y="2" width="6" height="5" fill="#e6b692"/>
+            <rect x="0" y="2" width="1" height="6" fill="#23150e"/>
+            <rect x="7" y="2" width="1" height="6" fill="#23150e"/>
+            <rect x="1" y="1" width="2" height="1" fill="#23150e"/>
+            <rect x="5" y="1" width="2" height="1" fill="#23150e"/>
+            <!-- Eyes -->
+            <rect x="2" y="4" width="1" height="1" fill="#ffffff"/>
+            <rect x="3" y="4" width="1" height="1" fill="#2a1d17"/>
+            <rect x="5" y="4" width="1" height="1" fill="#2a1d17"/>
+            <rect x="6" y="4" width="1" height="1" fill="#ffffff"/>
+            <!-- Glasses accent -->
+            <rect x="1" y="3" width="3" height="1" fill="#1b4d49"/>
+            <rect x="4" y="4" width="1" height="1" fill="#1b4d49"/>
+            <rect x="5" y="3" width="2" height="1" fill="#1b4d49"/>
+            <!-- Smile & shirt collar -->
+            <rect x="3" y="6" width="2" height="1" fill="#a8644f"/>
+            <rect x="1" y="7" width="6" height="1" fill="#3ec6d1"/>
+          </svg>
+          <div class="login-player-info">
+            <span class="login-role-tag">● ONLINE · @Sunita0405</span>
+            <p class="login-handle">Sunita Yadav</p>
+            <p class="login-bio">Full-Stack MERN &amp; AI/RAG Builder · CGC Univ</p>
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="player-name-input">Player Name (Recruiter / Guest)</label>
+          <input
+            id="player-name-input"
+            class="mc-input"
+            type="text"
+            maxlength="24"
+            placeholder="Type name (e.g. Alex)…"
+          />
+        </div>
+
+        <div class="login-field">
+          <label>Spawn Mode</label>
+          <div class="mode-row" role="group" aria-label="Choose spawn mode">
+            <button type="button" class="mode-btn is-active" data-mode="survival" aria-pressed="true">
+              ⚔ SURVIVAL<br /><span style="color:#b8ffc4;">Full Portfolio</span>
+            </button>
+            <button type="button" class="mode-btn" data-mode="creative" aria-pressed="false">
+              ★ CREATIVE<br /><span style="color:#8cf4ff;">Jump to Projects</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="enter-world-btn" type="submit" class="mc-btn mc-btn--green login-enter-btn">
+          ▶ ENTER WORLD
+        </button>
+
+        <div class="login-quick-row">
+          <a href="resume.pdf" target="_blank" rel="noopener">📄 Resume PDF</a>
+          <a href="https://github.com/Sunita0405" target="_blank" rel="noopener">GitHub ↗</a>
+          <button id="skip-login-btn" type="button">Skip Login »</button>
+        </div>
+      </form>
+    </div>
+
+    <div aria-hidden="true">
+      <div class="voxel-hills">
+        <svg viewBox="0 0 1200 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M0 100 V62 H80 V44 H170 V58 H250 V34 H360 V54 H470 V68 H560 V48 H660 V38 H790 V58 H880 V26 H990 V48 H1080 V60 H1200 V100 Z" fill="rgba(42,88,36,0.55)"/>
+          <path d="M0 100 V78 H110 V64 H220 V74 H340 V58 H450 V72 H590 V62 H710 V76 H850 V52 H960 V68 H1100 V74 H1200 V100 Z" fill="#427523"/>
+          <!-- Blocky pixel trees -->
+          <rect x="130" y="34" width="12" height="30" fill="#5c3d28"/>
+          <rect x="114" y="16" width="44" height="22" fill="#3b7a22"/>
+          <rect x="122" y="6" width="28" height="12" fill="#56a632"/>
+          <rect x="910" y="24" width="12" height="30" fill="#5c3d28"/>
+          <rect x="894" y="6" width="44" height="22" fill="#3b7a22"/>
+        </svg>
+      </div>
+      <div class="terrain-strip"></div>
+    </div>
+  </section>
+
+  <!-- Loading Screen Transition -->
+  <div id="loading-screen" class="loading-screen dirt-texture" aria-hidden="true">
+    <div class="loading-cube"></div>
+    <p id="loading-label" class="pixel-font" style="font-size:13px;margin:0;">Building terrain...</p>
+    <div class="loading-bar-track">
+      <div id="loading-bar-fill" class="loading-bar-fill"></div>
+    </div>
+    <p class="vt-font" style="font-size:22px;color:#d6d6d6;margin:0;">Loading Sunita0405.github.io</p>
+  </div>
+
+  <!-- ======================================================================
+       2. MAIN MINECRAFT WORLD PORTFOLIO
+       ====================================================================== -->
+  <div id="world-shell">
+    <!-- Sticky Hotbar Navigation HUD -->
+    <header class="mc-hud">
+      <div class="container hud-inner">
+        <a href="#top" class="hud-player" aria-label="Back to Spawn">
+          <svg class="hud-avatar" viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+            <rect width="8" height="8" fill="#3a2419"/>
+            <rect x="1" y="2" width="6" height="5" fill="#e6b692"/>
+            <rect x="0" y="2" width="1" height="6" fill="#23150e"/>
+            <rect x="7" y="2" width="1" height="6" fill="#23150e"/>
+            <rect x="2" y="4" width="1" height="1" fill="#fff"/>
+            <rect x="3" y="4" width="1" height="1" fill="#2a1d17"/>
+            <rect x="5" y="4" width="1" height="1" fill="#2a1d17"/>
+            <rect x="6" y="4" width="1" height="1" fill="#fff"/>
+            <rect x="1" y="3" width="3" height="1" fill="#1b4d49"/>
+            <rect x="5" y="3" width="2" height="1" fill="#1b4d49"/>
+            <rect x="3" y="6" width="2" height="1" fill="#a8644f"/>
+            <rect x="1" y="7" width="6" height="1" fill="#3ec6d1"/>
+          </svg>
+          <div>
+            <span id="hud-player-name" class="hud-name">Sunita0405</span>
+            <span class="hud-xp">LVL 2026 · 7.56 GPA</span>
+          </div>
+        </a>
+
+        <nav class="hotbar" aria-label="Portfolio hotbar navigation">
+          <a href="#work" class="hotbar-slot is-active"><span class="slot-key">1</span><span>Worlds</span></a>
+          <a href="#architecture" class="hotbar-slot"><span class="slot-key">2</span><span>Redstone</span></a>
+          <a href="#skills" class="hotbar-slot"><span class="slot-key">3</span><span>Skills</span></a>
+          <a href="#experience" class="hotbar-slot"><span class="slot-key">4</span><span>Quests</span></a>
+          <a href="#open-source" class="hotbar-slot"><span class="slot-key">5</span><span>PRs</span></a>
+          <a href="#contact" class="hotbar-slot"><span class="slot-key">6</span><span>Sign</span></a>
+        </nav>
+
+        <div class="hud-controls">
+          <button type="button" class="hud-icon-btn js-time-toggle" title="Switch Day / Night sky">
+            <span class="js-time-label">☀</span>
+          </button>
+          <button type="button" class="hud-icon-btn js-sound-toggle" title="Toggle 8-bit click audio">
+            <span class="js-sound-label">♪</span>
+          </button>
+          <button id="reopen-login-btn" type="button" class="hud-icon-btn" title="Return to Minecraft login screen">
+            ⇄ Login
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Spawn Biome Hero -->
+      <section id="top" class="spawn-hero voxel-sky">
+        <div class="stars-layer" aria-hidden="true"></div>
+        <div class="sky-celestial" aria-hidden="true"></div>
+        <div class="cloud cloud--1" aria-hidden="true"></div>
+        <div class="cloud cloud--2" aria-hidden="true"></div>
+
+        <div class="container">
+          <div class="spawn-grid">
+            <div>
+              <p id="welcome-badge" class="spawn-kicker">★ WELCOME, VISITOR · BIOME: FULL-STACK &amp; AI</p>
+              <h2 class="spawn-title">Sunita Yadav<br />Builds Scalable<br />Web &amp; AI Worlds.</h2>
+              <p class="spawn-sub">
+                Computer Science undergraduate at <strong>CGC University</strong> crafting full-stack
+                MERN apps, grounded FastAPI RAG pipelines, and open-source contributions. Pick a slot on
+                the hotbar to inspect <strong>Projects</strong>, <strong>Redstone Architectures</strong>,
+                <strong>Skills Inventory</strong>, and <strong>Experience Quests</strong>.
+              </p>
+
+              <div class="spawn-cta">
+                <a href="#work" class="mc-btn mc-btn--green">▶ EXPLORE WORLDS</a>
+                <a href="resume.pdf" class="mc-btn mc-btn--diamond" download="Sunita_Yadav_Resume.pdf">📄 RESUME PDF</a>
+                <a href="https://github.com/Sunita0405" target="_blank" rel="noopener" class="mc-btn mc-btn--sm">GITHUB ↗</a>
+                <a href="https://www.linkedin.com/in/sunitayadav2204/" target="_blank" rel="noopener" class="mc-btn mc-btn--sm">LINKEDIN ↗</a>
+                <a href="https://leetcode.com/u/sunita_/" target="_blank" rel="noopener" class="mc-btn mc-btn--sm">LEETCODE ↗</a>
+              </div>
+            </div>
+
+            <!-- Player Status & Metrics Card -->
+            <aside class="mc-panel spawn-stats-card" aria-label="Player engineering stats">
+              <div class="spawn-card-head">
+                <span class="pixel-font" style="font-size:10px;">PLAYER STATS</span>
+                <span class="pixel-font" style="font-size:8.5px;color:#257a2e;background:#b7ffbd;padding:3px 6px;border:2px solid #000;">OPEN TO INTERN</span>
+              </div>
+
+              <div class="spawn-stat-row">
+                <div class="spawn-stat-head">
+                  <span>RAG Latency (P50)</span>
+                  <span>450 ms</span>
+                </div>
+                <div class="mc-bar-track"><div class="mc-bar-fill mc-bar-fill--diamond" style="width:90%"></div></div>
+              </div>
+
+              <div class="spawn-stat-row">
+                <div class="spawn-stat-head">
+                  <span>Hallucinations Cut</span>
+                  <span>-84%</span>
+                </div>
+                <div class="mc-bar-track"><div class="mc-bar-fill mc-bar-fill--xp" style="width:84%"></div></div>
+              </div>
+
+              <div class="spawn-stat-row">
+                <div class="spawn-stat-head">
+                  <span>Context Tokens Saved</span>
+                  <span>-58%</span>
+                </div>
+                <div class="mc-bar-track"><div class="mc-bar-fill mc-bar-fill--gold" style="width:58%"></div></div>
+              </div>
+
+              <div class="spawn-stat-row">
+                <div class="spawn-stat-head">
+                  <span>Adobe PR #11185 Tests</span>
+                  <span>26 / 26</span>
+                </div>
+                <div class="mc-bar-track"><div class="mc-bar-fill mc-bar-fill--red" style="width:100%"></div></div>
+              </div>
+
+              <div class="hearts-row">
+                <span style="color:#d93829;letter-spacing:2px;" aria-label="Health full">♥♥♥♥♥</span>
+                <span>JAVA · PYTHON · MERN</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <div class="terrain-strip" aria-hidden="true"></div>
+
+      <!-- ==================================================================
+           SECTION 1: PROJECTS — SAVED WORLDS (with ALL 3 ROOT IMAGES)
+           ================================================================== -->
+      <section id="work" class="world-section dirt-texture">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <span class="sec-badge">SLOT 1 · SAVED WORLDS</span>
+              <h2 class="sec-title">Featured Projects</h2>
+              <p class="sec-desc">Three real-world builds ready to inspect. Filter by biome or press Inspect World for full engineering details.</p>
+            </div>
+
+            <div class="tab-group" role="group" aria-label="Filter projects">
+              <button type="button" class="mc-btn mc-btn--tab filter-btn is-active" data-filter="all" aria-pressed="true">ALL (3)</button>
+              <button type="button" class="mc-btn mc-btn--tab filter-btn" data-filter="ai" aria-pressed="false">AI / RAG</button>
+              <button type="button" class="mc-btn mc-btn--tab filter-btn" data-filter="fullstack" aria-pressed="false">FULL-STACK</button>
+            </div>
+          </div>
+
+          <div class="worlds-grid">
+            <!-- World 1: CareerCompass -->
+            <article class="mc-panel world-card" data-category="ai">
+              <div class="world-thumb">
+                <img src="careercompass.jpg" alt="CareerCompass RAG architecture illustration" loading="lazy" />
+                <span class="world-tag">AI / RAG</span>
+              </div>
+              <div class="world-body">
+                <div>
+                  <h3 class="world-title">CareerCompass</h3>
+                  <p class="world-desc">
+                    FastAPI RAG assistant combining FAISS vector search with PostgreSQL queries across 10+ tables.
+                    <strong>450 ms P50 latency</strong>, <strong>58% fewer tokens</strong>, and <strong>84% fewer hallucinations</strong> across a 67-test CI suite.
+                  </p>
+                  <div class="item-chips">
+                    <span class="item-chip">Python</span>
+                    <span class="item-chip">FastAPI</span>
+                    <span class="item-chip">FAISS</span>
+                    <span class="item-chip">BGE</span>
+                    <span class="item-chip">PostgreSQL</span>
+                    <span class="item-chip">Docker</span>
+                  </div>
+                </div>
+                <div class="world-actions">
+                  <button type="button" class="mc-btn mc-btn--green mc-btn--sm" data-open-modal="careercompass">▶ INSPECT</button>
+                  <a href="https://github.com/Sunita0405" target="_blank" rel="noopener" class="mc-btn mc-btn--sm">GITHUB ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- World 2: Udaan AI -->
+            <article class="mc-panel world-card" data-category="ai fullstack">
+              <div class="world-thumb">
+                <img src="udaan-ai.jpg" alt="Udaan AI personalized learning recovery illustration" loading="lazy" />
+                <span class="world-tag">AI / EDTECH</span>
+              </div>
+              <div class="world-body">
+                <div>
+                  <h3 class="world-title">Udaan AI</h3>
+                  <p class="world-desc">
+                    AI-powered learning recovery platform using diagnostic assessments to spot knowledge gaps, generate personalized paths, track mastery, and equip teachers with a monitoring dashboard.
+                  </p>
+                  <div class="item-chips">
+                    <span class="item-chip">React.js</span>
+                    <span class="item-chip">Node.js</span>
+                    <span class="item-chip">Express.js</span>
+                    <span class="item-chip">MongoDB</span>
+                  </div>
+                </div>
+                <div class="world-actions">
+                  <button type="button" class="mc-btn mc-btn--green mc-btn--sm" data-open-modal="udaan-ai">▶ INSPECT</button>
+                  <a href="https://github.com/Sunita0405" target="_blank" rel="noopener" class="mc-btn mc-btn--sm">GITHUB ↗</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- World 3: SafeCircle -->
+            <article class="mc-panel world-card" data-category="fullstack">
+              <div class="world-thumb">
+                <img src="safecircle.svg" alt="SafeCircle verified community safety map illustration" loading="lazy" />
+                <span class="world-tag">FULL-STACK</span>
+              </div>
+              <div class="world-body">
+                <div>
+                  <h3 class="world-title">SafeCircle</h3>
+                  <p class="world-desc">
+                    Women-focused safety review platform for PGs, hostels, clinics, gyms, workplaces, and public services — secured with JWT auth, email OTP, bcrypt hashing, and RBAC.
+                  </p>
+                  <div class="item-chips">
+                    <span class="item-chip">React.js</span>
+                    <span class="item-chip">Node.js</span>
+                    <span class="item-chip">Express.js</span>
+                    <span class="item-chip">MongoDB</span>
+                    <span class="item-chip">JWT</span>
+                  </div>
+                </div>
+                <div class="world-actions">
+                  <button type="button" class="mc-btn mc-btn--green mc-btn--sm" data-open-modal="safecircle">▶ INSPECT</button>
+                  <a href="https://github.com/Sunita0405" target="_blank" rel="noopener" class="mc-btn mc-btn--sm">GITHUB ↗</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 2: ARCHITECTURE — REDSTONE BLUEPRINTS (ALL 3 PROJECTS)
+           ================================================================== -->
+      <section id="architecture" class="world-section stone-texture">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <span class="sec-badge">SLOT 2 · REDSTONE BLUEPRINTS</span>
+              <h2 class="sec-title">Project Architectures</h2>
+              <p class="sec-desc">Switch between all 3 projects and activate each redstone circuit block to inspect how the system runs end to end.</p>
+            </div>
+
+            <div class="tab-group" role="tablist" aria-label="Choose project architecture">
+              <button type="button" class="mc-btn mc-btn--tab arch-tab is-active" data-arch="careercompass" role="tab" aria-selected="true">CareerCompass</button>
+              <button type="button" class="mc-btn mc-btn--tab arch-tab" data-arch="udaan-ai" role="tab" aria-selected="false">Udaan AI</button>
+              <button type="button" class="mc-btn mc-btn--tab arch-tab" data-arch="safecircle" role="tab" aria-selected="false">SafeCircle</button>
+            </div>
+          </div>
+
+          <div class="arch-grid">
+            <div class="mc-panel arch-card">
+              <div>
+                <h3 id="arch-left-title" class="arch-card-title">Hybrid RAG Request Pipeline</h3>
+                <p id="arch-left-sub" class="arch-card-sub">FastAPI · FAISS · BGE-small · PostgreSQL (asyncpg)</p>
+              </div>
+
+              <div id="pipeline-steps" class="redstone-steps" role="group" aria-label="Architecture stages"></div>
+
+              <div class="mc-well rs-detail" aria-live="polite">
+                <div class="rs-detail-copy">
+                  <h4 id="pipe-detail-title" class="rs-detail-title"></h4>
+                  <p id="pipe-detail-desc" class="rs-detail-desc"></p>
+                </div>
+                <div class="rs-stat-box">
+                  <span id="pipe-stat-val" class="rs-stat-val"></span>
+                  <span id="pipe-stat-lbl" class="rs-stat-lbl"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mc-panel arch-card">
+              <div>
+                <h3 id="arch-right-title" class="arch-card-title">Measured Evaluation Gains</h3>
+                <p id="arch-right-sub" class="arch-card-sub">67-test CI benchmark results</p>
+              </div>
+
+              <div id="arch-chart-group" class="bar-group"></div>
+
+              <div class="sim-box">
+                <div class="sim-head">
+                  <label id="threshold-label" for="threshold-slider">Grounding threshold</label>
+                  <span id="threshold-val" style="color:var(--emerald-dark);">0.60</span>
+                </div>
+                <input id="threshold-slider" class="mc-slider" type="range" min="35" max="90" value="60" />
+                <div id="threshold-status" class="mc-well sim-status"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 3: SKILLS — INVENTORY & ENCHANTMENT TABLE
+           (Java FIRST, then Python)
+           ================================================================== -->
+      <section id="skills" class="world-section dirt-texture">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <span class="sec-badge">SLOT 3 · INVENTORY</span>
+              <h2 class="sec-title">Technical Skills</h2>
+              <p class="sec-desc">Click any inventory slot to inspect its enchanted details in the Crafting Inspector.</p>
+            </div>
+          </div>
+
+          <div class="inv-layout">
+            <div class="mc-panel inv-panel">
+              <div class="inv-title-bar">
+                <span>PLAYER INVENTORY (7 SLOTS)</span>
+                <span style="color:#257a2e;">★ JAVA + PYTHON MAIN</span>
+              </div>
+
+              <div class="inv-grid">
+                <div class="inv-slot-card is-selected" data-skill="languages">
+                  <h3 class="inv-cat">⚔ LANGUAGES</h3>
+                  <div class="inv-items">
+                    <span class="inv-item inv-item--star">Java</span>
+                    <span class="inv-item inv-item--star">Python</span>
+                    <span class="inv-item">JavaScript</span>
+                    <span class="inv-item">TypeScript</span>
+                    <span class="inv-item">Go</span>
+                  </div>
+                </div>
+
+                <div class="inv-slot-card" data-skill="frontend">
+                  <h3 class="inv-cat">◈ FRONTEND</h3>
+                  <div class="inv-items">
+                    <span class="inv-item">React.js</span>
+                    <span class="inv-item">Next.js</span>
+                    <span class="inv-item">Tailwind CSS</span>
+                    <span class="inv-item">TanStack Query</span>
+                    <span class="inv-item">Zustand</span>
+                    <span class="inv-item">Shadcn UI</span>
+                  </div>
+                </div>
+
+                <div class="inv-slot-card" data-skill="backend">
+                  <h3 class="inv-cat">⚙ BACKEND</h3>
+                  <div class="inv-items">
+                    <span class="inv-item">Node.js</span>
+                    <span class="inv-item">Express.js</span>
+                    <span class="inv-item">FastAPI</span>
+                    <span class="inv-item">REST APIs</span>
+                    <span class="inv-item">Socket.IO</span>
+                    <span class="inv-item">BullMQ</span>
+                  </div>
+                </div>
+
+                <div class="inv-slot-card" data-skill="databases">
+                  <h3 class="inv-cat">▤ DATABASES</h3>
+                  <div class="inv-items">
+                    <span class="inv-item">PostgreSQL</span>
+                    <span class="inv-item">MongoDB</span>
+                    <span class="inv-item">MySQL</span>
+                    <span class="inv-item">Redis</span>
+                    <span class="inv-item">FAISS</span>
+                  </div>
+                </div>
+
+                <div class="inv-slot-card inv-slot-card--wide" data-skill="ai">
+                  <h3 class="inv-cat">✦ AI / LLM SYSTEMS</h3>
+                  <div class="inv-items">
+                    <span class="inv-item inv-item--star">RAG</span>
+                    <span class="inv-item">LangChain</span>
+                    <span class="inv-item">LangGraph</span>
+                    <span class="inv-item">AI Agents</span>
+                    <span class="inv-item">Hybrid Search</span>
+                    <span class="inv-item">Vector DBs</span>
+                    <span class="inv-item">LLM Evaluation</span>
+                    <span class="inv-item">LLM-as-a-Judge</span>
+                    <span class="inv-item">Prompt Engineering</span>
+                  </div>
+                </div>
+
+                <div class="inv-slot-card" data-skill="devops">
+                  <h3 class="inv-cat">☁ CLOUD &amp; DEVOPS</h3>
+                  <div class="inv-items">
+                    <span class="inv-item">AWS EC2 / S3</span>
+                    <span class="inv-item">CloudFront</span>
+                    <span class="inv-item">Docker</span>
+                    <span class="inv-item">Kubernetes</span>
+                    <span class="inv-item">GitHub Actions</span>
+                    <span class="inv-item">CI/CD</span>
+                  </div>
+                </div>
+
+                <div class="inv-slot-card" data-skill="core">
+                  <h3 class="inv-cat">◆ CORE CONCEPTS</h3>
+                  <div class="inv-items">
+                    <span class="inv-item">DSA</span>
+                    <span class="inv-item">OOP</span>
+                    <span class="inv-item">Database Design</span>
+                    <span class="inv-item">API Development</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Enchantment Inspector -->
+            <aside class="mc-panel inspector-card" aria-label="Skill slot inspector">
+              <span class="pixel-font" style="font-size:9px;">ENCHANTING INSPECTOR</span>
+              <div id="inspector-glyph" class="inspector-item-box">⚔</div>
+              <div class="mc-well" style="padding:16px;">
+                <h4 id="inspector-title" class="inspector-name">LANGUAGES</h4>
+                <p id="inspector-desc" class="inspector-desc">
+                  Primary foundation in Java followed by Python (FastAPI &amp; AI/RAG), JavaScript, TypeScript (MERN &amp; Next.js), and Go.
+                </p>
+                <div class="mc-bar-track"><div id="inspector-bar" class="mc-bar-fill mc-bar-fill--diamond" style="width:94%"></div></div>
+                <p id="inspector-tier" class="pixel-font" style="font-size:8px;color:#ffff55;margin:10px 0 0;">TIER: DIAMOND</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 4: EXPERIENCE — ADVANCEMENTS, EDUCATION & ENCHANTED BOOKS
+           ================================================================== -->
+      <section id="experience" class="world-section stone-texture">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <span class="sec-badge">SLOT 4 · ADVANCEMENTS &amp; XP</span>
+              <h2 class="sec-title">Experience &amp; Education</h2>
+              <p class="sec-desc">Leadership quests unlocked, university XP progress, and enchanted training books.</p>
+            </div>
+          </div>
+
+          <div class="xp-grid">
+            <div>
+              <p class="pixel-font" style="font-size:9.5px;color:var(--splash-yellow);margin:0 0 14px;">★ LEADERSHIP QUESTS</p>
+              <div class="quest-list">
+                <article class="mc-panel quest-card">
+                  <div class="quest-frame" aria-hidden="true">★</div>
+                  <div>
+                    <h3 class="quest-role">Advisor — ISTE CGC University</h3>
+                    <p class="quest-meta">FEB 2026 – DEC 2026 · CHAPTER ADVISOR</p>
+                    <p class="quest-desc">
+                      Guide student leaders, review technical activities, and support the planning of workshops and chapter-wide engineering initiatives.
+                    </p>
+                  </div>
+                </article>
+
+                <article class="mc-panel quest-card">
+                  <div class="quest-frame" aria-hidden="true">⚔</div>
+                  <div>
+                    <h3 class="quest-role">Vice President — ISTE CGC University</h3>
+                    <p class="quest-meta">JUN 2025 – FEB 2026 · COMPLETED</p>
+                    <p class="quest-desc">
+                      Organized technical workshops, hackathons, and skill-development activities while mentoring students and strengthening the campus developer community.
+                    </p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div>
+              <p class="pixel-font" style="font-size:9.5px;color:var(--splash-yellow);margin:0 0 14px;">▤ EDUCATION &amp; BOOKS</p>
+              <article class="mc-panel edu-card">
+                <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px;">
+                  <h3 class="quest-role" style="margin:0;">B.Tech in Computer Science &amp; Eng.</h3>
+                  <span class="pixel-font" style="font-size:8px;color:#257a2e;">2024 – 2028</span>
+                </div>
+                <p style="font-size:13.5px;color:var(--world-ink-muted);margin:0 0 12px;">CGC University</p>
+                <div class="spawn-stat-head">
+                  <span>CGPA XP BAR</span>
+                  <span>7.56 / 10</span>
+                </div>
+                <div class="mc-bar-track"><div class="mc-bar-fill mc-bar-fill--xp" style="width:75.6%"></div></div>
+              </article>
+
+              <article class="mc-panel cert-card">
+                <div class="book-icon" aria-hidden="true">📘</div>
+                <div>
+                  <h4 class="quest-role" style="font-size:9.5px;margin-bottom:4px;">Delta — Full Stack Web Development</h4>
+                  <p style="font-size:12.5px;color:var(--world-ink-muted);margin:0;">Apna College · Enchanted Tome</p>
+                </div>
+              </article>
+
+              <article class="mc-panel cert-card">
+                <div class="book-icon" aria-hidden="true">📕</div>
+                <div>
+                  <h4 class="quest-role" style="font-size:9.5px;margin-bottom:4px;">Full Stack Development with MERN</h4>
+                  <p style="font-size:12.5px;color:var(--world-ink-muted);margin:0;">thingQbator, NASSCOM Foundation &amp; Cisco CSR</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 5: OPEN SOURCE — SERVER PATCH NOTES
+           ================================================================== -->
+      <section id="open-source" class="world-section dirt-texture">
+        <div class="container">
+          <div class="sec-head">
+            <div>
+              <span class="sec-badge">SLOT 5 · PATCH NOTES</span>
+              <h2 class="sec-title">Open-Source Contributions</h2>
+              <p class="sec-desc">Pull requests shipped and under review across public repositories.</p>
+            </div>
+            <a href="https://github.com/Sunita0405" target="_blank" rel="noopener" class="mc-btn mc-btn--sm">GITHUB PROFILE ↗</a>
+          </div>
+
+          <div class="patch-grid">
+            <article class="mc-panel patch-card">
+              <div>
+                <span class="patch-status patch-status--review">● IN REVIEW</span>
+                <h3 class="patch-title">Adobe React Spectrum</h3>
+                <span class="patch-pr">adobe/react-spectrum · PR #11185</span>
+                <p class="patch-desc">Fixed <code>ProgressList</code> completed-key handling across accessible component states.</p>
+                <div class="spawn-stat-head"><span>CI TESTS</span><span>26 / 26</span></div>
+                <div class="mc-bar-track"><div class="mc-bar-fill mc-bar-fill--xp" style="width:100%"></div></div>
+              </div>
+              <a href="https://github.com/adobe/react-spectrum/pull/11185" target="_blank" rel="noopener" class="mc-btn mc-btn--gold mc-btn--sm">VIEW PR ↗</a>
+            </article>
+
+            <article class="mc-panel patch-card">
+              <div>
+                <span class="patch-status patch-status--merged">✔ MERGED</span>
+                <h3 class="patch-title">S-Aloha</h3>
+                <span class="patch-pr">chrraj7/S-Aloha · PR #533</span>
+                <p class="patch-desc">Fixed assessment title rendering and back-link navigation behavior, merged after review.</p>
+              </div>
+              <a href="https://github.com/chrraj7/S-Aloha/pull/533" target="_blank" rel="noopener" class="mc-btn mc-btn--green mc-btn--sm">VIEW PR ↗</a>
+            </article>
+
+            <article class="mc-panel patch-card">
+              <div>
+                <span class="patch-status patch-status--merged">✔ MERGED</span>
+                <h3 class="patch-title">first-contributions</h3>
+                <span class="patch-pr">first-contributions · PR #129428</span>
+                <p class="patch-desc">Completed full open-source fork, branch, commit, and merged PR review workflow.</p>
+              </div>
+              <a href="https://github.com/firstcontributions/first-contributions/pull/129428" target="_blank" rel="noopener" class="mc-btn mc-btn--green mc-btn--sm">VIEW PR ↗</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SECTION 6: CONTACT — OAK SIGN / BOOK & QUILL
+           ================================================================== -->
+      <section id="contact" class="world-section stone-texture">
+        <div class="container">
+          <span class="sec-badge">SLOT 6 · OAK SIGN</span>
+          <div class="sign-card">
+            <div>
+              <h2 class="sign-title">Ready to Party Up for a Software Developer Internship?</h2>
+              <p class="sign-desc">
+                Drop a message for full-stack MERN, backend API, or applied AI/RAG opportunities — or grab my resume right below.
+              </p>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="mailto:sy413796@gmail.com" class="mc-btn mc-btn--green">✉ SEND EMAIL</a>
+                <button id="copy-email-btn" type="button" class="mc-btn mc-btn--gold">📋 COPY EMAIL</button>
+                <a href="resume.pdf" target="_blank" rel="noopener" class="mc-btn mc-btn--diamond">📄 RESUME</a>
+              </div>
+            </div>
+
+            <div class="sign-links">
+              <div class="sign-row">
+                <span class="sign-key">EMAIL</span>
+                <a href="mailto:sy413796@gmail.com" class="sign-val">sy413796@gmail.com</a>
+              </div>
+              <div class="sign-row">
+                <span class="sign-key">PHONE</span>
+                <a href="tel:+919674188267" class="sign-val">+91 9674188267</a>
+              </div>
+              <div class="sign-row">
+                <span class="sign-key">GITHUB</span>
+                <a href="https://github.com/Sunita0405" target="_blank" rel="noopener" class="sign-val">@Sunita0405 ↗</a>
+              </div>
+              <div class="sign-row">
+                <span class="sign-key">LINKEDIN</span>
+                <a href="https://www.linkedin.com/in/sunitayadav2204/" target="_blank" rel="noopener" class="sign-val">sunitayadav2204 ↗</a>
+              </div>
+              <div class="sign-row">
+                <span class="sign-key">LEETCODE</span>
+                <a href="https://leetcode.com/u/sunita_/" target="_blank" rel="noopener" class="sign-val">sunita_ ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="mc-footer">
+      <div class="container footer-inner">
+        <span>© <span id="year">2026</span> SUNITA YADAV · HOSTED ON GITHUB PAGES</span>
+        <span>SUNITA0405.GITHUB.IO</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Case Study Modal -->
+  <div id="project-modal" class="mc-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="mc-panel mc-modal">
+      <div class="mc-modal-media">
+        <img id="modal-img" src="" alt="" />
+        <button id="modal-close" type="button" class="mc-btn mc-modal-close" aria-label="Close modal">✕</button>
+      </div>
+      <div class="mc-modal-body">
+        <span id="modal-eyebrow" class="pixel-font" style="font-size:8.5px;color:#257a2e;"></span>
+        <h3 id="modal-title" class="mc-modal-title"></h3>
+        <p id="modal-summary" style="font-size:14px;color:var(--world-ink-muted);margin:0 0 14px;"></p>
+        <p class="pixel-font" style="font-size:8.5px;margin:0 0 8px;">ENGINEERING HIGHLIGHTS</p>
+        <ul id="modal-bullets" class="mc-modal-bullets"></ul>
+        <p class="pixel-font" style="font-size:8.5px;margin:0 0 8px;">CRAFTING STACK</p>
+        <div id="modal-stack" class="item-chips" style="margin-bottom:18px;"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="modal-github" href="https://github.com/Sunita0405" target="_blank" rel="noopener" class="mc-btn mc-btn--green mc-btn--sm">GITHUB ↗</a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="mc-btn mc-btn--diamond mc-btn--sm">RESUME PDF</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Achievement Toast -->
+  <div id="mc-toast" class="mc-toast" role="status" aria-live="polite">
+    <span class="toast-title">★ Advancement Made!</span>
+    <span id="toast-msg">World Loaded</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
